@@ -13,15 +13,11 @@ class HomeScreen extends StatelessWidget {
       extendBodyBehindAppBar: true,
       body: Container(
         decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(0xFFdaeaf7),
-                Color(0xFFf1f5f9),
-                Color(0xFFf1e5e7),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight
-            ),
+          gradient: LinearGradient(
+            colors: [Color(0xFFdaeaf7), Color(0xFFf1f5f9), Color(0xFFf1e5e7)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
         ),
         child: SafeArea(
           child: SingleChildScrollView(
@@ -51,7 +47,9 @@ class HomeScreen extends StatelessWidget {
                             children: [
                               Text(
                                 "Hello 👋",
-                                style: GoogleFonts.inter(color: Colors.grey[900]),
+                                style: GoogleFonts.inter(
+                                  color: Colors.grey[900],
+                                ),
                               ),
                               Text(
                                 "Andika Satrio Nurcahyo",
@@ -80,7 +78,7 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 20),
-        
+
                   // SEARCH FORM & FILTER
                   Row(
                     children: [
@@ -104,7 +102,7 @@ class HomeScreen extends StatelessWidget {
                         height: 55,
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(13)
+                          borderRadius: BorderRadius.circular(13),
                         ),
                         child: Icon(Icons.filter_alt_outlined),
                       ),
@@ -220,7 +218,7 @@ class HomeScreen extends StatelessWidget {
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 4,
                       mainAxisSpacing: 15,
-                      childAspectRatio: 1
+                      childAspectRatio: 1,
                     ),
                     itemCount: 8,
                     shrinkWrap: true,
@@ -259,7 +257,7 @@ class HomeScreen extends StatelessWidget {
                     },
                   ),
                   const SizedBox(height: 20),
-        
+
                   // POPULAR NEAR YOU
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -298,7 +296,10 @@ class HomeScreen extends StatelessWidget {
                     separatorBuilder: (context, index) =>
                         const SizedBox(height: 10),
                     itemBuilder: (context, index) => Container(
-                      padding: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 15,
+                        vertical: 20,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(25),
@@ -324,13 +325,14 @@ class HomeScreen extends StatelessWidget {
                                     const SizedBox(width: 13),
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             "Electrical Crew ${index + 1}",
                                             style: GoogleFonts.inter(
                                               fontWeight: FontWeight.w600,
-                                              fontSize: 16
+                                              fontSize: 16,
                                             ),
                                           ),
                                           const SizedBox(height: 7),
@@ -339,7 +341,7 @@ class HomeScreen extends StatelessWidget {
                                             style: GoogleFonts.inter(
                                               fontSize: 15,
                                               fontWeight: FontWeight.w500,
-                                              color: Colors.blue[700]
+                                              color: Colors.blue[700],
                                             ),
                                           ),
                                           const SizedBox(height: 7),
@@ -347,7 +349,7 @@ class HomeScreen extends StatelessWidget {
                                             "⭐ 4.9 (120 reviews)",
                                             style: GoogleFonts.inter(
                                               fontSize: 15,
-                                              color: Colors.grey[700]
+                                              color: Colors.grey[700],
                                             ),
                                           ),
                                         ],
@@ -356,33 +358,31 @@ class HomeScreen extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              Container(
-                                height: 35,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      Colors.orange.shade800,
-                                      Colors.orange.shade500,
-                                      Colors.orange.shade200
-                                    ],
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight
+                              InkWell(
+                                onTap: () {},
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
                                   ),
-                                  borderRadius: BorderRadius.circular(10)
-                                ),
-                                child: ElevatedButton(
-                                  onPressed: () {},
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.transparent,
-                                    shadowColor: Colors.transparent,
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        Colors.orange.shade800,
+                                        Colors.orange.shade500,
+                                        Colors.orange.shade200,
+                                      ],
+                                    ),
+                                    borderRadius: BorderRadius.circular(10),
                                   ),
-                                child: Text(
-                                  "Plumber",
-                                  style: GoogleFonts.inter(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600
+                                  child: Text(
+                                    "Plumber",
+                                    style: GoogleFonts.inter(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 12,
+                                    ),
                                   ),
-                                ),
                                 ),
                               ),
                             ],
@@ -395,32 +395,35 @@ class HomeScreen extends StatelessWidget {
                                 child: OutlinedButton(
                                   onPressed: () {
                                     Navigator.push(
-                                      context, 
+                                      context,
                                       MaterialPageRoute(
-                                        builder: (context) => ProfileScreen()
-                                      )
+                                        builder: (context) => ProfileScreen(),
+                                      ),
                                     );
                                   },
                                   style: OutlinedButton.styleFrom(
                                     side: BorderSide(
                                       color: Colors.grey[300]!,
-                                      width: 1.5
+                                      width: 1.5,
                                     ),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(13)
-                                    )
+                                      borderRadius: BorderRadius.circular(13),
+                                    ),
                                   ),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      Icon(Icons.remove_red_eye, color: Colors.black,),
+                                      Icon(
+                                        Icons.remove_red_eye,
+                                        color: Colors.black,
+                                      ),
                                       const SizedBox(width: 5),
                                       Text(
-                                        "View Profile", 
+                                        "View Profile",
                                         style: GoogleFonts.inter(
                                           color: Colors.black,
-                                          fontWeight: FontWeight.w500
-                                        )
+                                          fontWeight: FontWeight.w500,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -435,32 +438,35 @@ class HomeScreen extends StatelessWidget {
                                       colors: [
                                         Colors.blue.shade900,
                                         Colors.blue.shade500,
-                                        Colors.blue.shade200
+                                        Colors.blue.shade200,
                                       ],
                                       begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight
+                                      end: Alignment.bottomRight,
                                     ),
-                                    borderRadius: BorderRadius.circular(13)
+                                    borderRadius: BorderRadius.circular(13),
                                   ),
                                   child: ElevatedButton(
                                     onPressed: () {},
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: Colors.transparent,
                                       shadowColor: Colors.transparent,
-                                      shape: RoundedRectangleBorder(
-                                      )
+                                      shape: RoundedRectangleBorder(),
                                     ),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
-                                        Icon(Icons.calendar_today_outlined, color: Colors.white,),
+                                        Icon(
+                                          Icons.calendar_today_outlined,
+                                          color: Colors.white,
+                                        ),
                                         const SizedBox(width: 5),
                                         Text(
                                           "Book Now",
                                           style: GoogleFonts.inter(
                                             color: Colors.white,
-                                            fontWeight: FontWeight.w500
-                                          )
+                                            fontWeight: FontWeight.w500,
+                                          ),
                                         ),
                                       ],
                                     ),

@@ -11,25 +11,25 @@ class AllServicesScreen extends StatelessWidget {
       backgroundColor: Colors.transparent,
       extendBodyBehindAppBar: true,
       body: Container(
-         decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color(0xFFd9ddef),
-                Color(0xFFd8def3),
-                Color(0xFFd8def3),
-                Color(0xFFd8def3),
-                Color(0xFFe5e7f6),
-                Color(0xFFf1f5f9),
-                Color(0xFFf1f5f9),
-                Color(0xFFf1f5f9),
-                Color(0xFFf1f5f9),
-                Color(0xFFf1f5f9),
-                Color(0xFFf1f5f9)
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight
-            ),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Color(0xFFd9ddef),
+              Color(0xFFd8def3),
+              Color(0xFFd8def3),
+              Color(0xFFd8def3),
+              Color(0xFFe5e7f6),
+              Color(0xFFf1f5f9),
+              Color(0xFFf1f5f9),
+              Color(0xFFf1f5f9),
+              Color(0xFFf1f5f9),
+              Color(0xFFf1f5f9),
+              Color(0xFFf1f5f9),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
+        ),
         child: SafeArea(
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
@@ -37,7 +37,10 @@ class AllServicesScreen extends StatelessWidget {
               children: [
                 // APP BAR
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
                   child: Row(
                     children: [
                       Container(
@@ -64,7 +67,7 @@ class AllServicesScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 20),
-            
+
                 // FILTER TYPE
                 Padding(
                   padding: const EdgeInsets.only(left: 20),
@@ -75,27 +78,40 @@ class AllServicesScreen extends StatelessWidget {
                       shrinkWrap: true,
                       scrollDirection: Axis.horizontal,
                       physics: const BouncingScrollPhysics(),
-                      separatorBuilder: (context, index) => const SizedBox(width: 15),
-                      itemBuilder: (context, index) => Container(
-                        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 13),
-                        decoration: BoxDecoration(
-                          gradient: index == 0 ? const LinearGradient(
-                            colors: [
-                              Color.fromARGB(255, 9, 104, 199),
-                              Color(0xFF63c0fe),
-                            ],
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight
-                          ) : null,
-                          color: index != 0 ? Colors.white : null,
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: Text(
-                          "Services ${index + 1} ",
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: index == 0 ? Colors.white : Colors.black
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(width: 15),
+                      itemBuilder: (context, index) => InkWell(
+                        borderRadius: BorderRadius.circular(15),
+                        onTap: () {
+                          // aksi ketika diklik
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 11,
+                            vertical: 13,
+                          ),
+                          decoration: BoxDecoration(
+                            gradient: index == 0
+                                ? const LinearGradient(
+                                    colors: [
+                                      Color.fromARGB(255, 9, 104, 199),
+                                      Color(0xFF63c0fe),
+                                    ],
+                                    begin: Alignment.centerLeft,
+                                    end: Alignment.centerRight,
+                                  )
+                                : null,
+                            color: index != 0 ? Colors.white : null,
+                            borderRadius: BorderRadius.circular(15),
+
+                          ),
+                          child: Text(
+                            "Services ${index + 1}",
+                            style: GoogleFonts.inter(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: index == 0 ? Colors.white : Colors.black,
+                            ),
                           ),
                         ),
                       ),
@@ -103,10 +119,13 @@ class AllServicesScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-            
+
                 // SERVICES
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
                   child: ListView.separated(
                     itemCount: 5,
                     shrinkWrap: true,
@@ -114,7 +133,10 @@ class AllServicesScreen extends StatelessWidget {
                     separatorBuilder: (context, index) =>
                         const SizedBox(height: 15),
                     itemBuilder: (context, index) => Container(
-                      padding: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 15,
+                        vertical: 20,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(25),
@@ -144,7 +166,7 @@ class AllServicesScreen extends StatelessWidget {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            "Electrical Crew ${index +1}",
+                                            "Electrical Crew ${index + 1}",
                                             style: GoogleFonts.inter(
                                               fontWeight: FontWeight.w600,
                                               fontSize: 16,
@@ -173,31 +195,29 @@ class AllServicesScreen extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              Container(
-                                height: 35,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      Colors.orange.shade800,
-                                      Colors.orange.shade500,
-                                      Colors.orange.shade200,
-                                    ],
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
+                              InkWell(
+                                onTap: () {},
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
                                   ),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: ElevatedButton(
-                                  onPressed: () {},
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.transparent,
-                                    shadowColor: Colors.transparent,
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        Colors.orange.shade800,
+                                        Colors.orange.shade500,
+                                        Colors.orange.shade200,
+                                      ],
+                                    ),
+                                    borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Text(
                                     "Plumber",
                                     style: GoogleFonts.inter(
                                       color: Colors.white,
                                       fontWeight: FontWeight.w600,
+                                      fontSize: 12,
                                     ),
                                   ),
                                 ),
@@ -270,7 +290,8 @@ class AllServicesScreen extends StatelessWidget {
                                       shape: RoundedRectangleBorder(),
                                     ),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         Icon(
                                           Icons.calendar_today_outlined,
